@@ -1,0 +1,32 @@
+server:
+  port: 8081
+
+spring:
+ 
+   datasource:
+    driver-class-name: com.tmax.tibero.jdbc.TbDriver
+    url: jdbc:tibero:thin:@//localhost:8629/tibero  # 로컬 Tibero 설정
+    username: GGOPENPTL
+    password: ggopenptl1012
+    hikari:
+      minimum-idle: 0                               # 부팅 시 커넥션 0개 → 로컬 개발환경에서만 설정
+      maximum-pool-size: 2                         # 로컬 환경에서는 적은 커넥션
+      initialization-fail-timeout: -1               # DB 연결 실패해도 부팅 계속 (중요)
+      connection-timeout: 30000                     # 30초
+      idle-timeout: 300000                         # 5분
+      max-lifetime: 600000                         # 10분
+      leak-detection-threshold: 0                  # 로컬에서는 leak detection 비활성화
+       
+ 
+    # 개발 환경 로깅
+logging:
+  level:
+    root: INFO
+    kr.or.kdissw: DEBUG
+    kr.or.kdissw.mapper: TRACE
+    org.springframework.jdbc.core: DEBUG
+    org.springframework.jdbc.core.StatementCreatorUtils: TRACE
+    com.zaxxer.hikari: DEBUG
+    org.mybatis: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"

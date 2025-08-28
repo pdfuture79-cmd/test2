@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: app-admin
+  profiles:
+    default: local
+
+# MyBatis 설정
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource 
+    driver-class-name: com.tmax.tibero.jdbc.TbDriver
+    hikari:
+      pool-name: WizcomHikariPool
+      leak-detection-threshold: 60000
+      connection-test-query: SELECT 1 FROM DUAL
+      validation-timeout: 3000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+# MyBatis 설정
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    call-setters-on-nulls: true
+    jdbc-type-for-null: varchar
+    cache-enabled: true
+    lazy-loading-enabled: true
+    aggressive-lazy-loading: false
+    auto-mapping-behavior: partial
+    default-executor-type: simple
+    default-statement-timeout: 30
+    default-fetch-size: 100
+    safe-result-handler-enabled: true
+    safe-row-bounds-enabled: true
+  type-aliases:
+    - alias: egovMap
+      type: org.egovframe.rte.psl.dataaccess.util.EgovMap
+    - alias: map  
+      type: java.util.Map
+    - alias: hashMap
+      type: java.util.HashMap
+  
+server:
+  port: 8080

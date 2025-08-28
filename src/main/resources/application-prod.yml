@@ -1,0 +1,33 @@
+server:
+  port: 8082
+
+#spring:
+#  datasource:
+#    url: jdbc:oracle:thin:@//PROD-HOST:1521/PRODDB
+#    driver-class-name: oracle.jdbc.OracleDriver
+#    username: prod_user
+#    password: prod_pw
+  datasource:
+    driver-class-name: com.tmax.tibero.jdbc.TbDriver
+    url: jdbc:tibero:thin:@//prod-db-server:8629/PRODDB
+    username: ${DB_USERNAME}  # 환경변수에서 주입
+    password: ${DB_PASSWORD}  # 환경변수에서 주입
+    hikari:
+      minimum-idle: 10                              # 운영 환경에서는 충분한 커넥션 유지
+      maximum-pool-size: 30                        # 운영 서버 최대 커넥션 수
+      initialization-fail-timeout: 60000           # 1분 후 실패 처리
+      connection-timeout: 30000                     # 30초
+      idle-timeout: 600000                         # 10분
+      max-lifetime: 1800000                        # 30분
+      leak-detection-threshold: 60000              # 1분 후 leak 감지
+      connection-test-query: SELECT 1 FROM DUAL
+      validation-timeout: 5000                     # 5초
+
+# 운영 환경 로깅
+ 
+logging:
+  level:
+    root: WARN
+    kr.or.kdissw: INFO
+  file:
+    name: ./logs/app-admin/app-admin.log

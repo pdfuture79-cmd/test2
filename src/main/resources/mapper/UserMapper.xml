@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="kr.or.kdissw.admin.mapper.UserMapper">
+
+
+
+    <!-- 전체 사용자 수 조회 -->
+    <select id="selectUserCount" resultType="int">
+      select 33 as aa from dual union all   SELECT 33  FROM GGOPENGOV.TB_BUDGET_EXCUT_STUS_M
+    </select>
+
+</mapper>

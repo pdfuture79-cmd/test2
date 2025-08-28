@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: app-admin
+  main:
+    lazy-initialization: true   # 빈 생성 지연 → 부팅 안정성↑
+
+  datasource:
+    driver-class-name: com.tmax.tibero.jdbc.TbDriver
+    url: jdbc:tibero:thin:@//HOST:8629/DBNAME       # 임시 값 입력
+    username: GGOPENPTL
+    password: ggopenptl1012
+    hikari:
+      minimum-idle: 0                               # 부팅 시 커넥션 0개 → 로컬 개발환경에서만 설정
+      maximum-pool-size: 2
+      initialization-fail-timeout: -1               # DB 연결 실패해도 부팅 계속 (중요)
+      connection-timeout: 30000
+
+
+  
